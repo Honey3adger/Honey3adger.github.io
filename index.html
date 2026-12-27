@@ -128,11 +128,11 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 @media(max-width:600px){.w2{grid-column:span 6}}
 
 /* more */
-.more{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.more{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .more a,.more div{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none}
 .more b{font:700 18px Syne,sans-serif;display:block;margin-bottom:4px}
 .more span{color:var(--mute);font-size:14.5px}
-@media(max-width:900px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.more{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.more{grid-template-columns:minmax(0,1fr)}}
 
 /* roles */
@@ -342,7 +342,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     </article>`).join('');
 
   const more = [
-    ['Zedbase','Multi service platform MVP in Vue and Laravel',''],
     ['Caaf24 DealRoom','UI for deal.caaf.africa','https://deal.caaf.africa'],
     ['CloudAudit','Frontend interfaces','https://cloudaudit.in'],
     ['Tellsaport','Lead developer','']
