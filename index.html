@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joshua Nwaeze portfolio</title>
 <meta name="claude:search" content="A bold personal portfolio website for a Laravel backend engineer and technical lead. Visitors browse a bento grid of government revenue, association and hotel systems, the roles he takes on, his stack, work history and contact. Ultramarine poster style hero with floating product screens, like a modern developer showcase site.">
-<meta name="description" content="Joshua Nwaeze, technical lead, systems architect and Laravel engineer. Live government revenue systems and hotel property management systems.">
+<meta name="description" content="Joshua Nwaeze, Laravel backend engineer and technical lead. Live government revenue platforms, hotel property management systems and a hotel PMS demo you can try.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,6 +113,8 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .tile.blue .tmute{color:#d4d9ff}
 .tile.lime{background:var(--lime);color:#0b0d18;border-color:transparent}
 .tile.lime .tmute{color:#3d4a12}
+.tile.peach{background:var(--peach);color:#160b05;border-color:transparent}
+.tile.peach .tmute{color:#5a2410}
 .badge{align-self:flex-start;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(127,127,160,.14)}
 .tile.blue .badge{background:rgba(255,255,255,.16)}
 .tile h3{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.5px}
@@ -195,10 +197,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div>
       <span class="kicker"><i></i>Open to remote roles and client projects worldwide</span>
       <h1>Joshua <span>Nwaeze</span></h1>
-      <p class="lede">Technical lead and systems architect. I build Laravel backends, Vue and Next.js frontends and Flutter apps for systems that collect and move real money, from state revenue platforms in Anambra to hotel operations.</p>
+      <p class="lede">Laravel backend engineer and technical lead at Clean and Clear Consults. I build Laravel backends, Vue frontends and Flutter apps for systems that collect and move real money, from state revenue platforms in Anambra to hotel operations.</p>
       <div class="cta">
         <a class="pill hot" href="#work">See selected work</a>
-        <a class="pill ghost" href="#contact">Start a conversation</a>
+        <a class="pill ghost" href="https://keycard-pms-demo.netlify.app" target="_blank" rel="noopener">Try my hotel PMS demo ↗</a>
       </div>
     </div>
 
@@ -243,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band">
   <div class="wrap figs" aria-label="At a glance">
-    <div><b>5+</b><span>years shipping production web systems</span></div>
+    <div><b>1</b><span>hotel PMS demo you can try right now</span></div>
     <div><b>2</b><span>state transport revenue platforms in production</span></div>
     <div><b>3</b><span>hotel systems and sites delivered in 2026</span></div>
     <div><b>2</b><span>payment gateways in production</span></div>
@@ -265,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="head">
       <h2>Roles I take on</h2>
-      <p class="lede">I have led delivery, architected platforms, written the backend, frontend and mobile code, and tested the releases. Pick the seat you need filled.</p>
+      <p class="lede">I have led delivery, designed platforms, written the backend, frontend and mobile code, and tested the releases. Pick the seat you need filled.</p>
     </div>
     <div class="rgrid" id="roleGrid"></div>
   </div>
@@ -291,7 +293,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band contact" id="contact">
   <div class="wrap">
     <h2>Let's build it.</h2>
-    <p class="lede">Hiring a Laravel engineer, a systems architect or a technical lead, or have a project that has to work in production? Send me a note.</p>
+    <p class="lede">Hiring a Laravel backend engineer, or have a project that has to work in production? Send me a note.</p>
     <a class="mail" href="mailto:nwaezej31@gmail.com">nwaezej31@gmail.com</a>
     <div class="crow">
       <button class="pill hot" id="copyEmail" type="button">Copy email</button>
@@ -308,7 +310,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $ = id => document.getElementById(id);
 
-  const tech = ['Laravel','Filament','Vue 3','Inertia','Next.js','React','TypeScript','Flutter','Node.js','MySQL','PostgreSQL','Redis','Docker','Paystack','Korapay','Tailwind'];
+  const tech = ['Laravel','PHP 8','Filament','Vue 3','Inertia','TypeScript','Flutter','MySQL','PostgreSQL','Redis','Pusher','Docker','Nginx','Paystack','Korapay','Tailwind'];
   $('mq1').innerHTML = $('mq2').innerHTML = tech.map(t => `<span>${esc(t)}</span>`).join('');
 
   const work = [
@@ -318,16 +320,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     {w:'w2', c:'lime', badge:'Transport', name:'RTEAN E-Ticket', sub:'Motor park ticketing',
      pts:['Agents register buses with QR stickers and clock them in daily','Wallet funding, with each fee shared out to parks and stakeholders as it lands','Anyone can scan a sticker to check a bus'],
      stack:['Laravel 13','Filament','SMS'], link:'', label:''},
-    {w:'w3', c:'', badge:'Hospitality', name:'Kensuite HMS', sub:'Kensuite Hotel · 2026',
-     text:'A separate API and web app with live updates, covering reservations, rooms, kitchen, laundry, minimart, salon, pool, photoshoots and staff audit logs. I architected it and wrote the PRD.',
+    {w:'w4', c:'peach', badge:'Live demo · Try it', name:'Keycard PMS 1.0', sub:'Hotel management demo you can click through',
+     pts:['Front desk, room board, reservations and guest bills','Restaurant and bar point of sale with a kitchen display','Stock, events, accounts, approvals and an audit trail','A hotel booking website builder with themes and a live preview'],
+     stack:['Vanilla JavaScript','CSS','Static site'], link:'https://keycard-pms-demo.netlify.app', label:'keycard-pms-demo.netlify.app'},
+    {w:'w2', c:'', badge:'Hospitality', name:'Kensuite HMS', sub:'Kensuite Hotel · 2026',
+     text:'A separate API and web app with live updates, covering reservations, rooms, kitchen, laundry, minimart, salon, pool and staff audit logs. I designed it and wrote the PRD.',
      stack:['Laravel API','Sanctum','Realtime','Tailwind'], link:'https://kensuites.com', label:'kensuites.com'},
-    {w:'w3', c:'', badge:'Hospitality', name:'SV-PMS 1.0', sub:'Singapore View Hotel · 2026',
+    {w:'w2', c:'', badge:'Hospitality', name:'SV-PMS 1.0', sub:'Singapore View Hotel · 2026',
      text:'A cashless PMS with portals for front desk, restaurant, rooftop lounge, poolside bar, events and inventory, plus owner wallets and approvals on a phone app. Built from my own PRD.',
      stack:['Laravel','Vue 3','TypeScript','PWA'], link:'https://singaporeviewhotel.com.ng', label:'singaporeviewhotel.com.ng'},
-    {w:'w3', c:'', badge:'Product', name:'Selfany', sub:'Selfany Ltd · 2025 to 2026',
+    {w:'w2', c:'', badge:'Product', name:'Selfany', sub:'Selfany Ltd · 2025 to 2026',
      text:'Led frontend development and owned product testing, making sure every release met functional and quality standards.',
      stack:['Frontend','Product QA'], link:'https://selfany.com', label:'selfany.com'},
-    {w:'w3', c:'', badge:'Hospitality', name:'Jaden Eco Resort', sub:'Website and CMS · 2026',
+    {w:'w2', c:'', badge:'Hospitality', name:'Jaden Eco Resort', sub:'Website and CMS · 2026',
      text:'Rooms and rates, restaurant, gallery, news and WhatsApp booking, plus a CMS staff use themselves.',
      stack:['Laravel','JavaScript'], link:'https://jadenecoresort.com', label:'jadenecoresort.com'}
   ];
@@ -352,34 +357,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   const roles = [
     ['Technical lead','Set direction and roadmap, own delivery, and work with clients, government officials and park operators.'],
-    ['Systems architect','Requirements, technical PRDs, data models and written architecture decisions.'],
-    ['Backend engineer','Laravel and Node.js APIs, wallets, payments, webhooks, queues and realtime.'],
-    ['Full stack engineer','Vue, Inertia, Next.js and React frontends, and Filament admin panels.'],
+    ['Systems design','Requirements, technical PRDs, data models and architecture decisions.'],
+    ['Backend engineer','Laravel APIs, wallets, payments, webhooks, queues and realtime.'],
+    ['Full stack engineer','Vue and Inertia frontends, and Filament admin panels.'],
     ['Mobile engineer','Flutter apps for field officers, built for low end Android phones.'],
-    ['Product and QA','Product docs, release testing, PHPUnit, Pest, Vitest and Playwright.']
+    ['Product and QA','Product docs, release testing, PHPUnit, Pest and Postman.']
   ];
   $('roleGrid').innerHTML = roles.map(r => `<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
 
   const groups = [
-    ['Backend', 'Laravel 13, PHP 8, Node.js, Express, Filament', true],
-    ['Frontend', 'Vue 3, Inertia, Next.js, React, TypeScript, Tailwind'],
+    ['Backend', 'Laravel 13, PHP 8, Filament, REST APIs, queues', true],
+    ['Frontend', 'Vue 3, Inertia, TypeScript, Blade, Tailwind'],
     ['Data and realtime', 'MySQL, PostgreSQL, Redis, Pusher, Laravel Echo'],
     ['Payments', 'Paystack, Korapay, wallets, webhooks, payouts'],
-    ['Security', 'Fortify, two factor sign in, OAuth 2.0, audit trails'],
+    ['Security', 'Sanctum, role based access, audit logs, secure payments'],
     ['Infrastructure', 'Linux, Nginx, Docker, GitHub Actions CI/CD'],
     ['Mobile', 'Flutter, Dart, PWAs'],
-    ['Testing', 'PHPUnit, Pest, Vitest, Playwright, PHPStan']
+    ['Testing', 'PHPUnit, Pest, Postman, PHPStan']
   ];
   $('sgrid').innerHTML = groups.map(g => `<div class="sg ${g[2]?'key':''}"><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p></div>`).join('');
 
   const jobs = [
     ['May 2026 to now','Technical Lead','Clean and Clear Consults','Lead architecture and delivery of the company\'s government and transport platforms, including the Ministry of Transport platform and the RTEAN E-Ticket.'],
-    ['Jun to Oct 2026','Systems Architect and Full Stack Developer','Contract · Remote','Kensuite PMS, SV-PMS 1.0 for Singapore View Hotel, and the Jaden Eco Resort website and CMS.'],
+    ['Jun to Oct 2026','Full Stack Developer (Contract)','Hotel projects · Remote','Kensuite PMS, SV-PMS 1.0 for Singapore View Hotel, and the Jaden Eco Resort website and CMS.'],
     ['Feb 2025 to Jan 2026','Full Stack Developer and Product Tester','Selfany Ltd · Remote','Led frontend development, built the product\'s interfaces and owned release testing.'],
-    ['Sep to Oct 2024','Lead Developer','Tellsaport.com · Remote','Led development of the platform, owning functionality and performance.'],
-    ['Aug to Sep 2024','Web Development Tutor','Isu Ofia Community Secondary School','Taught foundational web development during an August bootcamp.'],
-    ['May 2024','Frontend Developer Intern','Deal.caaf.africa · Remote','Built cross browser layouts and validated forms within a Scrum team.'],
-    ['Apr to May 2024','Backend Developer','Rechargeprofit.com','Built APIs and API clients, optimised SQL queries, and fixed scalability and security issues.']
+    ['Apr to Oct 2024','Freelance projects','Remote and Nigeria','Tellsaport: led development of the platform. Rechargeprofit: built APIs and tuned SQL queries. Deal.caaf.africa: frontend internship building layouts and forms.'],
+    ['Aug to Sep 2024','Web Development Tutor','Isu Ofia Community Secondary School','Taught foundational web development during an August bootcamp.']
   ];
   $('jobs').innerHTML = jobs.map(j => `<div class="job"><div class="when">${esc(j[0])}</div><div><h3>${esc(j[1])}</h3><div class="org">${esc(j[2])}</div></div><p>${esc(j[3])}</p></div>`).join('');
 
